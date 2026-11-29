@@ -1,0 +1,65 @@
+name: Verify A083677 contribution
+on:
+  push:
+    branches: [ci/a083677]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a083677.lean
+            /proofs/oeis-a083677.lean
+            /reductions/oeis-a083677.R1.lean
+      - name: Fetch the project's pinned Lean environment
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$USER" /mnt/oma
+          pin=$(python3 -I -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" fetch --depth=1 https://github.com/google-deepmind/formal-conjectures "$pin"
+          git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: libs
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: a083677-fc-9097e2f90e66-v1
+      - name: Install Lean and restore Mathlib
+        if: steps.libs.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.libs.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: a083677-fc-9097e2f90e66-v1
+      - name: Compile and audit the contribution with the pinned checker
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          file=reductions/oeis-a083677.R1.lean
+          if test -f proofs/oeis-a083677.lean; then file=proofs/oeis-a083677.lean; fi
+          if ! test -f "$file"; then
+            printf 'Environment ready; no contribution in this commit.\n'; exit 0
+          fi
+          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
+          cat "$RUNNER_TEMP/verdict.json"
