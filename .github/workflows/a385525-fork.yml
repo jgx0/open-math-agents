@@ -1,0 +1,73 @@
+name: A385525 fork verification
+on:
+  push:
+    branches: [ci/a385525-walk]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a385525.lean
+            /proofs/oeis-a385525.lean
+            /ci/a385525/
+      - name: Fetch the project's pinned Lean environment
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$USER" /mnt/oma
+          pin=$(python3 -I -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" fetch --depth=1 https://github.com/google-deepmind/formal-conjectures "$pin"
+          git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: libs
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: a385525-fc-9097e2f90e66-v1
+      - name: Install Lean and restore Mathlib
+        if: steps.libs.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" exe cache get
+      - uses: actions/cache/save@v4
+        if: steps.libs.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: a385525-fc-9097e2f90e66-v1
+      - name: Compile the proposed statement and proof components
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          root=$PWD
+          cd "$OMA_FC"
+          mkdir -p OMAStatements
+          cp "$root/statements/oeis-a385525.lean" OMAStatements/S_oeis_a385525.lean
+          printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n' >> lakefile.toml
+          lake build OMAStatements.S_oeis_a385525
+          if compgen -G "$root/ci/a385525/*.lean" > /dev/null; then
+            lake env lean "$root"/ci/a385525/probe.lean
+          fi
+      - name: Enforce official proof and axiom audit when the file is present
+        if: ${{ hashFiles('proofs/oeis-a385525.lean') != '' }}
+        run: |
+          export PATH="$ELAN_HOME/bin:$PATH"
+          tools/check.sh proofs/oeis-a385525.lean "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
+          cat "$RUNNER_TEMP/verdict.json"
