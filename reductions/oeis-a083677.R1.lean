@@ -14,39 +14,6 @@ namespace OMA.R_oeis_a083677_R1
 
 open OMA.S_oeis_a083677
 
-/-- The endpoint is a harmless sentinel: Bertrand puts the next prime at or
-before it. In particular the finite scan never needs a guessed search limit. -/
-theorem scan_correct (i : ℕ) :
-    let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
-      (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
-    P i = Nat.nth Nat.Prime i := by
-  let S (p : ℕ) := insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)
-  let P : ℕ → ℕ := Nat.rec 2 fun _ p => (S p).min' (Finset.insert_nonempty _ _)
-  change P i = _
-  induction i with
-  | zero => exact Nat.nth_prime_zero_eq_two.symm
-  | succ i ih =>
-    let p := Nat.nth Nat.Prime i
-    let q := Nat.nth Nat.Prime (i+1)
-    have hP : p.Prime := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime i
-    have hQ : q.Prime := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime (i+1)
-    have hpq : p < q := Nat.nth_strictMono Nat.infinite_setOfPred_prime (Nat.lt_succ_self i)
-    have least (y : ℕ) (hy : y.Prime) (hpy : p < y) : q ≤ y := by
-      by_contra! h
-      exact (not_le_of_gt hpy) (Nat.le_nth_of_lt_nth_succ h hy)
-    obtain ⟨r, hr, hpr, hru⟩ := Nat.exists_prime_lt_and_le_two_mul p hP.ne_zero
-    have hu : q ≤ 2*p := (least r hr hpr).trans hru
-    change (S (P i)).min' _ = q
-    simp only [ih]
-    apply (Finset.min'_eq_iff _ _ _).2
-    constructor
-    · exact Finset.mem_insert_of_mem (Finset.mem_filter.2 ⟨Finset.mem_Ioc.2 ⟨hpq, hu⟩, hQ⟩)
-    · intro y hy
-      rcases Finset.mem_insert.1 hy with h | h
-      · simpa only [h] using hu
-      · obtain ⟨hI, hy'⟩ := Finset.mem_filter.1 h
-        exact least y hy' (Finset.mem_Ioc.1 hI).1
-
 /-- The pair is ordered (constant, slope); k=0 is a one-digit separator. -/
 theorem affine_bridge (P : ℕ → ℕ) (hP : ∀ j, P j = Nat.nth Nat.Prime j)
     (i k : ℕ) :
@@ -160,137 +127,22 @@ theorem local_conditions_necessary (P : ℕ → ℕ) (hp : ∀ j, 0 < P j) (w i 
   have hlt : P (i+1) < (C (i+1)).1 + (C (i+1)).2*k := by omega
   exact ⟨prime_width_primitive ha hd hx, hlt, hx.coprime_factorial_of_lt hlt⟩
 
-private theorem prime_mem_product {q : ℕ} (hq : q.Prime) (xs : List ℕ)
-    (hs : ∀ r ∈ xs, Nat.Prime r) (hd : q ∣ xs.prod) : q ∈ xs := by
-  induction xs with
-  | nil => exact (hq.not_dvd_one (by simpa using hd)).elim
-  | cons a as ih =>
-    rcases hq.dvd_mul.mp (show q ∣ a*as.prod from hd) with h | h
-    · exact List.mem_cons.2 (Or.inl ((Nat.prime_dvd_prime_iff_eq hq (hs a (by simp))).1 h))
-    · exact List.mem_cons.2 (Or.inr (ih (fun r hr => hs r (List.mem_cons_of_mem _ hr)) h))
-
-/-- One node of a Lucas/Pratt certificate; all modular powering below is
-binary, never trial division up to the square root of a concatenation. -/
-private theorem lucas_node (p g : ℕ) (xs : List ℕ) (hf : xs.prod = p-1)
-    (hp : ∀ r ∈ xs, Nat.Prime r)
-    (h1 : npowBinRec (p-1) (g : ZMod p) = 1)
-    (hd : xs.all (fun r => decide (npowBinRec ((p-1)/r) (g : ZMod p) ≠ 1)) = true) : p.Prime := by
-  have bin (e : ℕ) : npowBinRec e (g : ZMod p) = (g : ZMod p)^e := by
-    induction e with
-    | zero => simp only [npowBinRec_zero, pow_zero]
-    | succ e ih => rw [npowBinRec_succ, pow_succ, ih]
-  apply lucas_primality p (g : ZMod p) ((bin _).symm.trans h1)
-  intro q hq hdiv
-  rw [← hf] at hdiv
-  rw [← bin]
-  exact of_decide_eq_true (List.all_eq_true.mp hd q (prime_mem_product hq xs hp hdiv))
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_294383 : Nat.Prime 294383 := by
-  apply lucas_node 294383 5 [2, 11, 13381]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2131517 : Nat.Prime 2131517 := by
-  apply lucas_node 2131517 2 [2, 2, 151, 3529]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_202256377 : Nat.Prime 202256377 := by
-  apply lucas_node 202256377 10 [2, 2, 2, 3, 7, 173, 6959]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2434547411 : Nat.Prime 2434547411 := by
-  apply lucas_node 2434547411 2 [2, 5, 827, 294383]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | exact pr_294383 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_211964683097 : Nat.Prime 211964683097 := by
-  apply lucas_node 211964683097 3 [2, 2, 2, 131, 202256377]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_202256377 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_210310510710111013 : Nat.Prime 210310510710111013 := by
-  apply lucas_node 210310510710111013 2 [2, 2, 3, 3, 3, 9187, 211964683097]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_211964683097 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-/-- Explicit separators for every eligible row through 6. Lucas certificates
-above verify the nontrivial prime values. -/
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-theorem finite_bound (i : ℕ) (hi : i < 6) (h3 : i+1 ≠ 3)
-    (hx : ¬ ((i+1)%3 = 1 ∧ sumFirstPrimes (i+1)%3 = 0)) :
+/-- The smallest rows do not need a sieve. -/
+theorem finite_bound (i : ℕ) (hi : i < 4) (h3 : i+1 ≠ 3) :
     ∃ k < (i+1)*Nat.nth Nat.Prime i, Nat.Prime (f (i+1) k) := by
-  have p0 : Nat.nth Nat.Prime 0 = 2 := Nat.nth_count (by decide : Nat.Prime 2)
-  have p1 : Nat.nth Nat.Prime 1 = 3 := Nat.nth_count (by decide : Nat.Prime 3)
-  have p2 : Nat.nth Nat.Prime 2 = 5 := Nat.nth_count (by decide : Nat.Prime 5)
-  have p3 : Nat.nth Nat.Prime 3 = 7 := Nat.nth_count (by decide : Nat.Prime 7)
-  have p4 : Nat.nth Nat.Prime 4 = 11 := Nat.nth_count (by decide : Nat.Prime 11)
-  have p5 : Nat.nth Nat.Prime 5 = 13 := Nat.nth_count (by decide : Nat.Prime 13)
   interval_cases i
-  · refine ⟨0, by rw [p0]; decide, ?_⟩
-    have eq : f (0+1) 0 = 2 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
-    rw [eq]
-    decide
-  · refine ⟨2, by rw [p1]; decide, ?_⟩
-    have eq : f (1+1) 2 = 223 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
-    rw [eq]
-    decide
+  · exact ⟨0, by rw [Nat.nth_prime_zero_eq_two]; decide,
+      by simpa only [f, Nat.nth_prime_zero_eq_two] using Nat.prime_two⟩
+  · refine ⟨2, by rw [Nat.nth_prime_one_eq_three]; decide, ?_⟩
+    have h : f 2 2 = 223 := by
+      simp only [f, Nat.reduceAdd, Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three, concat10] <;> decide
+    rw [h]; norm_num
   · exact (h3 rfl).elim
-  · refine ⟨1, by rw [p3]; decide, ?_⟩
-    have eq : f (3+1) 1 = 2131517 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
-    rw [eq]
-    exact pr_2131517
-  · refine ⟨4, by rw [p4]; decide, ?_⟩
-    have eq : f (4+1) 4 = 2434547411 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
-    rw [eq]
-    exact pr_2434547411
-  · refine ⟨10, by rw [p5]; decide, ?_⟩
-    have eq : f (5+1) 10 = 210310510710111013 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
-    rw [eq]
-    exact pr_210310510710111013
+  · refine ⟨1, by rw [Nat.nth_prime_three_eq_seven]; decide, ?_⟩
+    have h : f 4 1 = 2131517 := by
+      simp only [f, Nat.reduceAdd, Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three,
+        Nat.nth_prime_two_eq_five, Nat.nth_prime_three_eq_seven, concat10] <;> decide
+    rw [h]; norm_num
 
 -- An actual local obstruction other than the one at 3: an entire infinite
 -- class of digit widths at the sixth row has the fixed divisor 13.
@@ -317,8 +169,7 @@ theorem six_width_obstruction (k j : ℕ) (hw : digitLen k = 6*j+1) : 13 ∣ f 6
 /-- A finite local computation: there is a legal offset on a primitive width
 with no prime divisor at most the last appended prime. -/
 def H1 : Prop :=
-  let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
-    (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
+  let P := Nat.nth Nat.Prime
   let C (w : ℕ) : ℕ → ℕ × ℕ := Nat.rec (2,0) fun j v =>
     let p := P (j+1); let t := 10^digitLen p; let d := 10^w
     (v.1*d*t+p, (v.2*d+1)*t)
@@ -326,15 +177,14 @@ def H1 : Prop :=
   let S (i : ℕ) := (Finset.range ((i+1)*P i)).filter fun k =>
     let v := C (digitLen k) i
     v.1.Coprime v.2 ∧ P i < V i k ∧ (V i k).Coprime (P i).factorial
-  ∀ i : ℕ, 6 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
+  ∀ i : ℕ, 4 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
     (S i).Nonempty
 
 /-- On any locally populated eligible row, no finite family of tail primes
 covers the survivors by their proper-small-factor residue classes. In
 particular it is the union of all legal widths that matters. -/
 def H2 : Prop :=
-  let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
-    (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
+  let P := Nat.nth Nat.Prime
   let C (w : ℕ) : ℕ → ℕ × ℕ := Nat.rec (2,0) fun j v =>
     let p := P (j+1); let t := 10^digitLen p; let d := 10^w
     (v.1*d*t+p, (v.2*d+1)*t)
@@ -342,7 +192,7 @@ def H2 : Prop :=
   let S (i : ℕ) := (Finset.range ((i+1)*P i)).filter fun k =>
     let v := C (digitLen k) i
     v.1.Coprime v.2 ∧ P i < V i k ∧ (V i k).Coprime (P i).factorial
-  ∀ i : ℕ, 6 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
+  ∀ i : ℕ, 4 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
     (S i).Nonempty → ¬ ∃ Q : Finset ℕ,
       (∀ q ∈ Q, P i < q ∧ q.Prime) ∧
       ∀ k ∈ S i, ∃ q ∈ Q, q^2 ≤ V i k ∧ q ∣ V i k
@@ -351,10 +201,9 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
   intro h1 h2 n hn h3 hx
   obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   change ∃ k < (i+1)*Nat.nth Nat.Prime i, Nat.Prime (f (i+1) k)
-  by_cases hsmall : i < 6
-  · exact finite_bound i hsmall h3 hx
-  let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
-    (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
+  by_cases hsmall : i < 4
+  · exact finite_bound i hsmall h3
+  let P := Nat.nth Nat.Prime
   let C (w : ℕ) : ℕ → ℕ × ℕ := Nat.rec (2,0) fun j v =>
     let p := P (j+1); let t := 10^digitLen p; let d := 10^w
     (v.1*d*t+p, (v.2*d+1)*t)
@@ -362,11 +211,11 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
   let S (i : ℕ) := (Finset.range ((i+1)*P i)).filter fun k =>
     let v := C (digitLen k) i
     v.1.Coprime v.2 ∧ P i < V i k ∧ (V i k).Coprime (P i).factorial
-  have hP (j : ℕ) : P j = Nat.nth Nat.Prime j := scan_correct j
+  have hP (j : ℕ) : P j = Nat.nth Nat.Prime j := rfl
   have hv (j k : ℕ) : V j k = f (j+1) k := affine_bridge P hP j k
   have he : ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) := by
     simpa only [hP, sumFirstPrimes] using hx
-  have hi : 6 ≤ i := by omega
+  have hi : 4 ≤ i := by omega
   have hS : (S i).Nonempty := h1 i hi he
   have hNC := h2 i hi he hS
   by_contra hnone

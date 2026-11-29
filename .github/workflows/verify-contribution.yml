@@ -76,7 +76,21 @@ jobs:
           cp "$root/statements/oeis-a083677.lean" OMAStatements/S_oeis_a083677.lean
           printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n' >> lakefile.toml
           lake build OMAStatements.S_oeis_a083677
-          lake env lean -j 2 "$root/$file"
+          python3 -I - "$root/$file" "$RUNNER_TEMP" <<'PY'
+          import pathlib, sys
+          s = pathlib.Path(sys.argv[1]).read_text()
+          ns = 'OMA.R_oeis_a083677_R1'
+          for i, mark in enumerate(['private theorem concat_mod_three', 'private theorem step_bounds', 'def H1 : Prop']):
+              t = s[:s.index(mark)].strip()
+              if t.endswith('-/'):
+                  t = t[:t.rfind('/--')]
+              (pathlib.Path(sys.argv[2])/f'part{i}.lean').write_text(t+'\nend '+ns+'\n')
+          PY
+          for part in "$RUNNER_TEMP"/part*.lean; do
+            printf 'Checking %s\n' "$part"
+            timeout 55 lake env lean -j 1 -M 2800 "$part" || exit $?
+          done
+          timeout 75 lake env lean -j 1 -M 3200 "$root/$file"
           cd "$root"
           tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
           cat "$RUNNER_TEMP/verdict.json"
