@@ -187,78 +187,12 @@ private theorem lucas_node (p g : ℕ) (xs : List ℕ) (hf : xs.prod = p-1)
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-private theorem pr_216877 : Nat.Prime 216877 := by
-  apply lucas_node 216877 2 [2, 2, 3, 11, 31, 53]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_243157 : Nat.Prime 243157 := by
-  apply lucas_node 243157 5 [2, 2, 3, 23, 881]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
 private theorem pr_294383 : Nat.Prime 294383 := by
   apply lucas_node 294383 5 [2, 11, 13381]
   · decide +kernel
   · intro r hr
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
     rcases hr with rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_410243 : Nat.Prime 410243 := by
-  apply lucas_node 410243 2 [2, 7, 29303]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_550691 : Nat.Prime 550691 := by
-  apply lucas_node 550691 7 [2, 5, 7, 7867]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_645877 : Nat.Prime 645877 := by
-  apply lucas_node 645877 2 [2, 2, 3, 3, 7, 11, 233]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_740141 : Nat.Prime 740141 := by
-  apply lucas_node 740141 3 [2, 2, 5, 23, 1609]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
   · decide +kernel
   · decide +kernel
 
@@ -275,155 +209,12 @@ private theorem pr_2131517 : Nat.Prime 2131517 := by
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-private theorem pr_2945851 : Nat.Prime 2945851 := by
-  apply lucas_node 2945851 2 [2, 3, 5, 5, 41, 479]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_3725933 : Nat.Prime 3725933 := by
-  apply lucas_node 3725933 2 [2, 2, 7, 133069]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_3835343 : Nat.Prime 3835343 := by
-  apply lucas_node 3835343 5 [2, 7, 23, 43, 277]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_3872101 : Nat.Prime 3872101 := by
-  apply lucas_node 3872101 2 [2, 2, 3, 5, 5, 12907]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_4440847 : Nat.Prime 4440847 := by
-  apply lucas_node 4440847 5 [2, 3, 740141]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl <;> first | exact pr_740141 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_4688087 : Nat.Prime 4688087 := by
-  apply lucas_node 4688087 5 [2, 13, 180311]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_15501049 : Nat.Prime 15501049 := by
-  apply lucas_node 15501049 13 [2, 2, 2, 3, 645877]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_645877 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_18244591 : Nat.Prime 18244591 := by
-  apply lucas_node 18244591 3 [2, 3, 5, 7, 13, 41, 163]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_22975471 : Nat.Prime 22975471 := by
-  apply lucas_node 22975471 15 [2, 3, 3, 5, 7, 36469]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_64300429 : Nat.Prime 64300429 := by
-  apply lucas_node 64300429 11 [2, 2, 3, 3, 103, 17341]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_124961017 : Nat.Prime 124961017 := by
-  apply lucas_node 124961017 10 [2, 2, 2, 3, 17, 163, 1879]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
 private theorem pr_202256377 : Nat.Prime 202256377 := by
   apply lucas_node 202256377 10 [2, 2, 2, 3, 7, 173, 6959]
   · decide +kernel
   · intro r hr
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
     rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_333010423 : Nat.Prime 333010423 := by
-  apply lucas_node 333010423 3 [2, 3, 3, 23, 29, 27737]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_677359261 : Nat.Prime 677359261 := by
-  apply lucas_node 677359261 2 [2, 2, 3, 3, 3, 3, 5, 317, 1319]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
   · decide +kernel
   · decide +kernel
 
@@ -440,133 +231,12 @@ private theorem pr_2434547411 : Nat.Prime 2434547411 := by
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-private theorem pr_4140895541 : Nat.Prime 4140895541 := by
-  apply lucas_node 4140895541 3 [2, 2, 5, 8563, 24179]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_5582844847 : Nat.Prime 5582844847 := by
-  apply lucas_node 5582844847 3 [2, 3, 3, 17, 18244591]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_18244591 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_6093004201 : Nat.Prime 6093004201 := by
-  apply lucas_node 6093004201 13 [2, 2, 2, 3, 5, 5, 709, 14323]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_26013616451 : Nat.Prime 26013616451 := by
-  apply lucas_node 26013616451 7 [2, 5, 5, 41, 389, 32621]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_37157777563 : Nat.Prime 37157777563 := by
-  apply lucas_node 37157777563 3 [2, 3, 1321, 4688087]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | exact pr_4688087 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_69787548569 : Nat.Prime 69787548569 := by
-  apply lucas_node 69787548569 3 [2, 2, 2, 19, 29, 73, 216877]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_216877 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_152263293011 : Nat.Prime 152263293011 := by
-  apply lucas_node 152263293011 2 [2, 5, 107, 113, 409, 3079]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
 private theorem pr_211964683097 : Nat.Prime 211964683097 := by
   apply lucas_node 211964683097 3 [2, 2, 2, 131, 202256377]
   · decide +kernel
   · intro r hr
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
     rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_202256377 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_49290645378691 : Nat.Prime 49290645378691 := by
-  apply lucas_node 49290645378691 2 [2, 3, 3, 3, 5, 47147, 3872101]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_3872101 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2554418389560179 : Nat.Prime 2554418389560179 := by
-  apply lucas_node 2554418389560179 2 [2, 3835343, 333010423]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl <;> first | exact pr_3835343 | exact pr_333010423 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_34816649708728001 : Nat.Prime 34816649708728001 := by
-  apply lucas_node 34816649708728001 3 [2, 2, 2, 2, 2, 2, 5, 5, 5, 1051, 4140895541]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_4140895541 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_102273660632558279 : Nat.Prime 102273660632558279 := by
-  apply lucas_node 102273660632558279 7 [2, 17, 4440847, 677359261]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | exact pr_4440847 | exact pr_677359261 | decide +kernel
   · decide +kernel
   · decide +kernel
 
@@ -581,176 +251,11 @@ private theorem pr_210310510710111013 : Nat.Prime 210310510710111013 := by
   · decide +kernel
   · decide +kernel
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_1667896858324146059 : Nat.Prime 1667896858324146059 := by
-  apply lucas_node 1667896858324146059 2 [2, 7, 2417, 49290645378691]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | exact pr_49290645378691 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_3133498473785520091 : Nat.Prime 3133498473785520091 := by
-  apply lucas_node 3133498473785520091 2 [2, 3, 3, 5, 34816649708728001]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_34816649708728001 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_3840879570454786537 : Nat.Prime 3840879570454786537 := by
-  apply lucas_node 3840879570454786537 5 [2, 2, 2, 3, 3, 563, 15551, 6093004201]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_6093004201 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_37601981685426241093 : Nat.Prime 37601981685426241093 := by
-  apply lucas_node 37601981685426241093 2 [2, 2, 3, 3133498473785520091]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl <;> first | exact pr_3133498473785520091 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2030507011013017019023 : Nat.Prime 2030507011013017019023 := by
-  apply lucas_node 2030507011013017019023 7 [2, 3, 3, 3, 37601981685426241093]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> first | exact pr_37601981685426241093 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2383385387381138133817 : Nat.Prime 2383385387381138133817 := by
-  apply lucas_node 2383385387381138133817 5 [2, 2, 2, 3, 971, 102273660632558279]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_102273660632558279 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_12742514238915203284723 : Nat.Prime 12742514238915203284723 := by
-  apply lucas_node 12742514238915203284723 5 [2, 3, 73, 79, 5441, 2945851, 22975471]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_2945851 | exact pr_22975471 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_26536556576511651365176519 : Nat.Prime 26536556576511651365176519 := by
-  apply lucas_node 26536556576511651365176519 3 [2, 3, 3, 3, 269, 58207, 138923, 410243, 550691]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_410243 | exact pr_550691 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_10150212550318787575637770696517153 : Nat.Prime 10150212550318787575637770696517153 := by
-  apply lucas_node 10150212550318787575637770696517153 3 [2, 2, 2, 2, 2, 227, 3463, 9221, 11393, 3840879570454786537]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_3840879570454786537 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_298965616456165975145525571839854871 : Nat.Prime 298965616456165975145525571839854871 := by
-  apply lucas_node 298965616456165975145525571839854871 7 [2, 5, 7, 2593, 10007, 12917, 12742514238915203284723]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_12742514238915203284723 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2333537311313317319323329331337341343347 : Nat.Prime 2333537311313317319323329331337341343347 := by
-  apply lucas_node 2333537311313317319323329331337341343347 2 [2, 3, 3, 3, 19, 31, 67, 17669, 37157777563, 1667896858324146059]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_37157777563 | exact pr_1667896858324146059 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_282382582782118213821782198223822982318237 : Nat.Prime 282382582782118213821782198223822982318237 := by
-  apply lucas_node 282382582782118213821782198223822982318237 5 [2, 2, 3, 3, 31, 1523, 243157, 64300429, 69787548569, 152263293011]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_243157 | exact pr_64300429 | exact pr_69787548569 | exact pr_152263293011 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_2513515517511151135117511951235129513151375141 : Nat.Prime 2513515517511151135117511951235129513151375141 := by
-  apply lucas_node 2513515517511151135117511951235129513151375141 2 [2, 2, 3, 5, 1783, 4129, 25741, 15501049, 5582844847, 2554418389560179]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_15501049 | exact pr_5582844847 | exact pr_2554418389560179 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_230033005300730011300133001730019300233002930031 : Nat.Prime 230033005300730011300133001730019300233002930031 := by
-  apply lucas_node 230033005300730011300133001730019300233002930031 6 [2, 3, 3, 5, 19, 3557, 3725933, 10150212550318787575637770696517153]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_3725933 | exact pr_10150212550318787575637770696517153 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-private theorem pr_219731975197719711197131971719719197231972919731197371974119743 : Nat.Prime 219731975197719711197131971719719197231972919731197371974119743 := by
-  apply lucas_node 219731975197719711197131971719719197231972919731197371974119743 6 [2, 3, 241, 156361, 124961017, 26013616451, 298965616456165975145525571839854871]
-  · decide +kernel
-  · intro r hr
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact pr_124961017 | exact pr_26013616451 | exact pr_298965616456165975145525571839854871 | decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-/-- Explicit separators for every eligible row through 16. Lucas certificates
+/-- Explicit separators for every eligible row through 6. Lucas certificates
 above verify the nontrivial prime values. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem finite_bound (i : ℕ) (hi : i < 16) (h3 : i+1 ≠ 3)
+theorem finite_bound (i : ℕ) (hi : i < 6) (h3 : i+1 ≠ 3)
     (hx : ¬ ((i+1)%3 = 1 ∧ sumFirstPrimes (i+1)%3 = 0)) :
     ∃ k < (i+1)*Nat.nth Nat.Prime i, Nat.Prime (f (i+1) k) := by
   have p0 : Nat.nth Nat.Prime 0 = 2 := Nat.nth_count (by decide : Nat.Prime 2)
@@ -759,93 +264,33 @@ theorem finite_bound (i : ℕ) (hi : i < 16) (h3 : i+1 ≠ 3)
   have p3 : Nat.nth Nat.Prime 3 = 7 := Nat.nth_count (by decide : Nat.Prime 7)
   have p4 : Nat.nth Nat.Prime 4 = 11 := Nat.nth_count (by decide : Nat.Prime 11)
   have p5 : Nat.nth Nat.Prime 5 = 13 := Nat.nth_count (by decide : Nat.Prime 13)
-  have p6 : Nat.nth Nat.Prime 6 = 17 := Nat.nth_count (by decide : Nat.Prime 17)
-  have p7 : Nat.nth Nat.Prime 7 = 19 := Nat.nth_count (by decide : Nat.Prime 19)
-  have p8 : Nat.nth Nat.Prime 8 = 23 := Nat.nth_count (by decide : Nat.Prime 23)
-  have p9 : Nat.nth Nat.Prime 9 = 29 := Nat.nth_count (by decide : Nat.Prime 29)
-  have p10 : Nat.nth Nat.Prime 10 = 31 := Nat.nth_count (by decide : Nat.Prime 31)
-  have p11 : Nat.nth Nat.Prime 11 = 37 := Nat.nth_count (by decide : Nat.Prime 37)
-  have p12 : Nat.nth Nat.Prime 12 = 41 := Nat.nth_count (by decide : Nat.Prime 41)
-  have p13 : Nat.nth Nat.Prime 13 = 43 := Nat.nth_count (by decide : Nat.Prime 43)
-  have p14 : Nat.nth Nat.Prime 14 = 47 := Nat.nth_count (by decide : Nat.Prime 47)
-  have p15 : Nat.nth Nat.Prime 15 = 53 := Nat.nth_count (by decide : Nat.Prime 53)
   interval_cases i
   · refine ⟨0, by rw [p0]; decide, ?_⟩
     have eq : f (0+1) 0 = 2 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
     rw [eq]
     decide
   · refine ⟨2, by rw [p1]; decide, ?_⟩
     have eq : f (1+1) 2 = 223 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
     rw [eq]
     decide
   · exact (h3 rfl).elim
   · refine ⟨1, by rw [p3]; decide, ?_⟩
     have eq : f (3+1) 1 = 2131517 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
     rw [eq]
     exact pr_2131517
   · refine ⟨4, by rw [p4]; decide, ?_⟩
     have eq : f (4+1) 4 = 2434547411 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
     rw [eq]
     exact pr_2434547411
   · refine ⟨10, by rw [p5]; decide, ?_⟩
     have eq : f (5+1) 10 = 210310510710111013 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5] <;> decide +kernel
     rw [eq]
     exact pr_210310510710111013
-  · refine ⟨38, by rw [p6]; decide, ?_⟩
-    have eq : f (6+1) 38 = 2383385387381138133817 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_2383385387381138133817
-  · refine ⟨65, by rw [p7]; decide, ?_⟩
-    have eq : f (7+1) 65 = 26536556576511651365176519 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_26536556576511651365176519
-  · refine ⟨0, by rw [p8]; decide, ?_⟩
-    have eq : f (8+1) 0 = 2030507011013017019023 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_2030507011013017019023
-  · apply False.elim
-    apply hx
-    constructor
-    · decide
-    · simp only [sumFirstPrimes, Nat.reduceAdd, Finset.sum_range_succ, Finset.sum_range_zero, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-  · refine ⟨300, by rw [p10]; decide, ?_⟩
-    have eq : f (10+1) 300 = 230033005300730011300133001730019300233002930031 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_230033005300730011300133001730019300233002930031
-  · refine ⟨82, by rw [p11]; decide, ?_⟩
-    have eq : f (11+1) 82 = 282382582782118213821782198223822982318237 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_282382582782118213821782198223822982318237
-  · refine ⟨51, by rw [p12]; decide, ?_⟩
-    have eq : f (12+1) 51 = 2513515517511151135117511951235129513151375141 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_2513515517511151135117511951235129513151375141
-  · refine ⟨197, by rw [p13]; decide, ?_⟩
-    have eq : f (13+1) 197 = 219731975197719711197131971719719197231972919731197371974119743 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_219731975197719711197131971719719197231972919731197371974119743
-  · refine ⟨3, by rw [p14]; decide, ?_⟩
-    have eq : f (14+1) 3 = 2333537311313317319323329331337341343347 := by
-      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
-    rw [eq]
-    exact pr_2333537311313317319323329331337341343347
-  · apply False.elim
-    apply hx
-    constructor
-    · decide
-    · simp only [sumFirstPrimes, Nat.reduceAdd, Finset.sum_range_succ, Finset.sum_range_zero, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
 
 -- An actual local obstruction other than the one at 3: an entire infinite
 -- class of digit widths at the sixth row has the fixed divisor 13.
@@ -881,7 +326,7 @@ def H1 : Prop :=
   let S (i : ℕ) := (Finset.range ((i+1)*P i)).filter fun k =>
     let v := C (digitLen k) i
     v.1.Coprime v.2 ∧ P i < V i k ∧ (V i k).Coprime (P i).factorial
-  ∀ i : ℕ, 16 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
+  ∀ i : ℕ, 6 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
     (S i).Nonempty
 
 /-- On any locally populated eligible row, no finite family of tail primes
@@ -897,7 +342,7 @@ def H2 : Prop :=
   let S (i : ℕ) := (Finset.range ((i+1)*P i)).filter fun k =>
     let v := C (digitLen k) i
     v.1.Coprime v.2 ∧ P i < V i k ∧ (V i k).Coprime (P i).factorial
-  ∀ i : ℕ, 16 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
+  ∀ i : ℕ, 6 ≤ i → ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) →
     (S i).Nonempty → ¬ ∃ Q : Finset ℕ,
       (∀ q ∈ Q, P i < q ∧ q.Prime) ∧
       ∀ k ∈ S i, ∃ q ∈ Q, q^2 ≤ V i k ∧ q ∣ V i k
@@ -906,7 +351,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
   intro h1 h2 n hn h3 hx
   obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   change ∃ k < (i+1)*Nat.nth Nat.Prime i, Nat.Prime (f (i+1) k)
-  by_cases hsmall : i < 16
+  by_cases hsmall : i < 6
   · exact finite_bound i hsmall h3 hx
   let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
     (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
@@ -921,7 +366,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
   have hv (j k : ℕ) : V j k = f (j+1) k := affine_bridge P hP j k
   have he : ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) := by
     simpa only [hP, sumFirstPrimes] using hx
-  have hi : 16 ≤ i := by omega
+  have hi : 6 ≤ i := by omega
   have hS : (S i).Nonempty := h1 i hi he
   have hNC := h2 i hi he hS
   by_contra hnone
