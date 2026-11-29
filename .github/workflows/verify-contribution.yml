@@ -16,6 +16,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /ci/width-a083677.lean
             /tools/
             /data/
             /statements/oeis-a083677.lean
@@ -59,7 +60,14 @@ jobs:
           file=reductions/oeis-a083677.R1.lean
           if test -f proofs/oeis-a083677.lean; then file=proofs/oeis-a083677.lean; fi
           if ! test -f "$file"; then
-            printf 'Environment ready; no contribution in this commit.\n'; exit 0
+            root=$PWD
+            cd "$OMA_FC"
+            mkdir -p OMAStatements
+            cp "$root/statements/oeis-a083677.lean" OMAStatements/S_oeis_a083677.lean
+            printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n' >> lakefile.toml
+            lake build OMAStatements.S_oeis_a083677
+            lake env lean "$root/ci/width-a083677.lean"
+            exit 0
           fi
           tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
           cat "$RUNNER_TEMP/verdict.json"
