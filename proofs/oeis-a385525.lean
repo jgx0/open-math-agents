@@ -20,7 +20,7 @@ theorem magCount_eq_sum {d : ℕ} (x : Fin d → ℤ) (k : ℕ) :
 /-- Match the two rows independently on each fiber, then assemble the matches
 into a single coordinate permutation. No bound on the magnitudes is needed. -/
 theorem congruent_of_magCount_eq {d : ℕ} {x y : Fin d → ℤ}
-    (h : ∀ k, magCount x k = magCount y k) : Congruent x y := by
+    (h : ∀ k, magCount x k = magCount y k) : OMA.S_oeis_a385525.Congruent x y := by
   let f (j : Fin d) := (x j).natAbs
   let g (j : Fin d) := (y j).natAbs
   let t (k : ℕ) : {j // f j = k} ≃ {j // g j = k} := Fintype.equivOfCardEq (h k)
@@ -47,7 +47,7 @@ theorem congruent_of_counts_2_to_5 {d : ℕ} {x y : Fin d → ℤ}
     (hy : ∀ j, 1 ≤ (y j).natAbs ∧ (y j).natAbs ≤ 5)
     (h2 : magCount x 2 = magCount y 2) (h3 : magCount x 3 = magCount y 3)
     (h4 : magCount x 4 = magCount y 4) (h5 : magCount x 5 = magCount y 5) :
-    Congruent x y := by
+    OMA.S_oeis_a385525.Congruent x y := by
   have cx := sum_by_five x hx (fun _ => 1)
   have cy := sum_by_five y hy (fun _ => 1)
   simp only [one_mul] at cx cy
@@ -178,7 +178,7 @@ private def fingerprints : Fin 4 → ℕ := ![901, 517, 577, 721]
 private theorem seed_fourth : ∀ i : Fin 4, fourth (seed.edge i) = fingerprints i := by decide
 private theorem distinguish : ∀ i j : Fin 4, fingerprints i = fingerprints j → i = j := by decide
 
-private theorem fourth_congr {d : ℕ} {u v : Fin d → ℤ} (h : Congruent u v) :
+private theorem fourth_congr {d : ℕ} {u v : Fin d → ℤ} (h : OMA.S_oeis_a385525.Congruent u v) :
     fourth u = fourth v := by
   obtain ⟨s, hs⟩ := h
   exact Fintype.sum_equiv s (fun j => (u j).natAbs^4) (fun j => (v j).natAbs^4)
@@ -227,13 +227,13 @@ private theorem pad_q {d : ℕ} (f : Frame d) (n : ℕ) (t : ℤ) (ht : t ≠ 0)
     q ((pad f n t ht).edge i) = q (f.edge i) + (n : ℤ) * t^2 := by
   unfold q
   rw [Fin.sum_univ_add]
-  simp [pad, column_sq, nsmul_eq_mul]
+  simp [pad, column_sq]
 
 private theorem pad_fourth {d : ℕ} (f : Frame d) (n : ℕ) (t : ℤ) (ht : t ≠ 0) (i : Fin 4) :
     fourth ((pad f n t ht).edge i) = fourth (f.edge i) + n * t.natAbs^4 := by
   unfold fourth
   rw [Fin.sum_univ_add]
-  simp [pad, column_abs, nsmul_eq_mul]
+  simp [pad, column_abs]
 
 theorem pad_walk (a c r K : ℕ) (hK : K^2 = 49 + 4*a + 9*c + r) :
     HasWalk (7+a+c+r) 4 K := by
@@ -544,8 +544,9 @@ private theorem sqSum_lower (a : ℕ) (l : List ℕ) (h : ∀ x ∈ l, a ≤ x) 
   | cons x xs ih =>
     have hx := Nat.pow_le_pow_left (h x (.head _)) 2
     have ht := ih (fun y hy => h y (.tail _ hy))
-    simpa only [List.length_cons, Nat.mul_succ, sqSum, List.map_cons, List.sum_cons,
-      Nat.add_comm (a^2 * xs.length)] using Nat.add_le_add hx ht
+    simp only [List.length_cons, Nat.mul_succ, sqSum, List.map_cons, List.sum_cons]
+    rw [Nat.add_comm (a^2 * xs.length) (a^2)]
+    exact Nat.add_le_add hx ht
 
 private theorem mem_squareParts (l : List ℕ) (lo : ℕ)
     (hs : l.Pairwise (· ≤ ·)) (hl : ∀ x ∈ l, lo ≤ x) :
@@ -577,8 +578,10 @@ private theorem sortedMags_mem {d b : ℕ} (x : Fin d → ℤ)
   let f := fun i => (x i).natAbs
   let σ := Tuple.sort f
   let l := List.ofFn (f ∘ σ)
-  have hsorted : l.Pairwise (· ≤ ·) :=
-    List.pairwise_ofFn.2 fun _ _ hij => Tuple.monotone_sort f hij.le
+  have hsorted : l.Pairwise (· ≤ ·) := by
+    apply List.pairwise_ofFn.2
+    intro i j hij
+    exact Tuple.monotone_sort f hij.le
   have hpos : ∀ a ∈ l, 1 ≤ a := by
     intro a ha
     obtain ⟨i, rfl⟩ := List.mem_ofFn.1 ha
@@ -605,7 +608,7 @@ private theorem sortedMags_mem {d b : ℕ} (x : Fin d → ℤ)
   simp
 
 private theorem congruent_of_sortedMags_eq {d : ℕ} {x y : Fin d → ℤ}
-    (h : sortedMags x = sortedMags y) : Congruent x y := by
+    (h : sortedMags x = sortedMags y) : OMA.S_oeis_a385525.Congruent x y := by
   let f := fun i => (x i).natAbs
   let g := fun i => (y i).natAbs
   have he : f ∘ Tuple.sort f = g ∘ Tuple.sort g := List.ofFn_injective h
@@ -625,8 +628,9 @@ private theorem edgeParts_bound {d m b : ℕ} (hw : HasWalk d m b) :
     intro i j hij
     by_contra hn
     exact hdist i j hn (congruent_of_sortedMags_eq (congrArg Subtype.val hij))
-  have hcard := Fintype.card_le_of_injective F hinj
-  simpa only [Fintype.card_fin, Fintype.card_coe] using hcard.trans L.toFinset_card_le
+  have hcard : m ≤ L.toFinset.card := by
+    simpa only [Fintype.card_fin, Fintype.card_coe] using Fintype.card_le_of_injective F hinj
+  exact hcard.trans L.toFinset_card_le
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 10000 in
