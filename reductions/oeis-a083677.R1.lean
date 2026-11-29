@@ -214,7 +214,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
   have hP (j : ℕ) : P j = Nat.nth Nat.Prime j := rfl
   have hv (j k : ℕ) : V j k = f (j+1) k := affine_bridge P hP j k
   have he : ¬ ((i+1)%3 = 1 ∧ (∑ j ∈ Finset.range (i+1), P j)%3 = 0) := by
-    simpa only [hP, sumFirstPrimes] using hx
+    exact hx
   have hi : 4 ≤ i := by omega
   have hS : (S i).Nonempty := h1 i hi he
   have hNC := h2 i hi he hS
@@ -229,7 +229,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a083677.main := by
     have hp0 : (P i).Prime := by
       rw [hP]; exact Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime i
     have hv1 : 1 < V i k := hp0.one_lt.trans hmem.2.2.1
-    have hnp : ¬ (V i k).Prime := fun hp => hnone ⟨k, by simpa only [hP] using hb, hv i k ▸ hp⟩
+    have hnp : ¬ (V i k).Prime := fun hp => hnone ⟨k, hb, hv i k ▸ hp⟩
     exact ⟨(Nat.coprime_factorial_iff hv1.ne').1 hmem.2.2.2,
       Nat.minFac_prime hv1.ne', Nat.minFac_sq_le_self (by omega) hnp, Nat.minFac_dvd _⟩
   refine ⟨Q, ?_, ?_⟩

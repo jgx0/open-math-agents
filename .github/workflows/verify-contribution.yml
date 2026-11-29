@@ -88,9 +88,9 @@ jobs:
           PY
           for part in "$RUNNER_TEMP"/part*.lean; do
             printf 'Checking %s\n' "$part"
-            timeout 55 lake env lean -j 1 -M 2800 "$part" || exit $?
+            timeout 55 lake env lean -j 1 "$part" || exit $?
           done
-          timeout 75 lake env lean -j 1 -M 3200 "$root/$file"
+          timeout 75 lake env lean -j 1 "$root/$file"
           cd "$root"
           tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
           cat "$RUNNER_TEMP/verdict.json"
