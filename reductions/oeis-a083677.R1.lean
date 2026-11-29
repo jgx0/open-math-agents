@@ -120,9 +120,12 @@ theorem local_conditions_necessary (P : ℕ → ℕ) (hp : ∀ j, 0 < P j) (w i 
     step_bounds (d := 10^w) (t := 10^digitLen (P (j+1))) h (by positivity) (by positivity) (hp _)
   have dom (j : ℕ) : (C j).2 < (C j).1 := by
     induction j with
-    | zero => decide
+    | zero => exact (by decide : (0 : ℕ) < 2)
     | succ j ih => exact (step j ih).1
   obtain ⟨hd, ha, hlast⟩ := step i (dom i)
+  change ((C (i+1)).1 + (C (i+1)).2*k).Prime →
+    (C (i+1)).1.Coprime (C (i+1)).2 ∧ P (i+1) < (C (i+1)).1 + (C (i+1)).2*k ∧
+    ((C (i+1)).1 + (C (i+1)).2*k).Coprime (P (i+1)).factorial
   intro hx
   have hlt : P (i+1) < (C (i+1)).1 + (C (i+1)).2*k := by omega
   exact ⟨prime_width_primitive ha hd hx, hlt, hx.coprime_factorial_of_lt hlt⟩
