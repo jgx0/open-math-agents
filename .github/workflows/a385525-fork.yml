@@ -62,8 +62,8 @@ jobs:
           cp "$root/statements/oeis-a385525.lean" OMAStatements/S_oeis_a385525.lean
           printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n' >> lakefile.toml
           lake build OMAStatements.S_oeis_a385525
-          if compgen -G "$root/ci/a385525/*.lean" > /dev/null; then
-            lake env lean "$root"/ci/a385525/probe.lean
+          if test -f "$root/proofs/oeis-a385525.lean"; then
+            lake env lean "$root/proofs/oeis-a385525.lean"
           fi
       - name: Enforce official proof and axiom audit when the file is present
         if: ${{ hashFiles('proofs/oeis-a385525.lean') != '' }}
