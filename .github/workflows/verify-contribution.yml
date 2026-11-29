@@ -69,5 +69,11 @@ jobs:
             lake env lean "$root/ci/width-a083677.lean"
             exit 0
           fi
-          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
+          root=$PWD
+          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || {
+            cat "$RUNNER_TEMP/verdict.json"
+            cd "$OMA_FC"
+            lake env lean "$root/$file" || true
+            exit 1
+          }
           cat "$RUNNER_TEMP/verdict.json"
