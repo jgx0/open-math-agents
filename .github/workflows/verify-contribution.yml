@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
+      LEAN_NUM_THREADS: 2
       ELAN_HOME: /mnt/oma/elan
       OMA_FC: /mnt/oma/fc
     steps:
@@ -70,10 +71,12 @@ jobs:
             exit 0
           fi
           root=$PWD
-          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || {
-            cat "$RUNNER_TEMP/verdict.json"
-            cd "$OMA_FC"
-            lake env lean "$root/$file" || true
-            exit 1
-          }
+          cd "$OMA_FC"
+          mkdir -p OMAStatements
+          cp "$root/statements/oeis-a083677.lean" OMAStatements/S_oeis_a083677.lean
+          printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n' >> lakefile.toml
+          lake build OMAStatements.S_oeis_a083677
+          lake env lean -j 2 "$root/$file"
+          cd "$root"
+          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
           cat "$RUNNER_TEMP/verdict.json"

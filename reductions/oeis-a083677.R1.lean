@@ -746,73 +746,107 @@ private theorem pr_2197319751977197111971319717197191972319729197311973719741197
   · decide +kernel
   · decide +kernel
 
-/-- Every eligible positive row through n=16 has a strictly bounded prime witness.
-The omitted rows are exactly 3, 10 and 16. -/
+/-- Explicit separators for every eligible row through 16. Lucas certificates
+above verify the nontrivial prime values. -/
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 2000000 in
 theorem finite_bound (i : ℕ) (hi : i < 16) (h3 : i+1 ≠ 3)
     (hx : ¬ ((i+1)%3 = 1 ∧ sumFirstPrimes (i+1)%3 = 0)) :
     ∃ k < (i+1)*Nat.nth Nat.Prime i, Nat.Prime (f (i+1) k) := by
-  let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
-    (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
-  let C (w : ℕ) : ℕ → ℕ × ℕ := Nat.rec (2,0) fun j v =>
-    let p := P (j+1); let t := 10^digitLen p; let d := 10^w
-    (v.1*d*t+p, (v.2*d+1)*t)
-  let V (i k : ℕ) := (C (digitLen k) i).1 + (C (digitLen k) i).2*k
-  have hP (j : ℕ) : P j = Nat.nth Nat.Prime j := scan_correct j
-  have hv (j k : ℕ) : V j k = f (j+1) k := affine_bridge P hP j k
-  have hsum (j : ℕ) : sumFirstPrimes j = ∑ t ∈ Finset.range j, P t := by
-    simp only [sumFirstPrimes, hP]
-  rw [hsum] at hx
-  suffices hh : ∃ k < (i+1)*P i, (V i k).Prime by
-    obtain ⟨k, hk, hp⟩ := hh
-    exact ⟨k, by simpa only [hP] using hk, hv i k ▸ hp⟩
+  have p0 : Nat.nth Nat.Prime 0 = 2 := Nat.nth_count (by decide : Nat.Prime 2)
+  have p1 : Nat.nth Nat.Prime 1 = 3 := Nat.nth_count (by decide : Nat.Prime 3)
+  have p2 : Nat.nth Nat.Prime 2 = 5 := Nat.nth_count (by decide : Nat.Prime 5)
+  have p3 : Nat.nth Nat.Prime 3 = 7 := Nat.nth_count (by decide : Nat.Prime 7)
+  have p4 : Nat.nth Nat.Prime 4 = 11 := Nat.nth_count (by decide : Nat.Prime 11)
+  have p5 : Nat.nth Nat.Prime 5 = 13 := Nat.nth_count (by decide : Nat.Prime 13)
+  have p6 : Nat.nth Nat.Prime 6 = 17 := Nat.nth_count (by decide : Nat.Prime 17)
+  have p7 : Nat.nth Nat.Prime 7 = 19 := Nat.nth_count (by decide : Nat.Prime 19)
+  have p8 : Nat.nth Nat.Prime 8 = 23 := Nat.nth_count (by decide : Nat.Prime 23)
+  have p9 : Nat.nth Nat.Prime 9 = 29 := Nat.nth_count (by decide : Nat.Prime 29)
+  have p10 : Nat.nth Nat.Prime 10 = 31 := Nat.nth_count (by decide : Nat.Prime 31)
+  have p11 : Nat.nth Nat.Prime 11 = 37 := Nat.nth_count (by decide : Nat.Prime 37)
+  have p12 : Nat.nth Nat.Prime 12 = 41 := Nat.nth_count (by decide : Nat.Prime 41)
+  have p13 : Nat.nth Nat.Prime 13 = 43 := Nat.nth_count (by decide : Nat.Prime 43)
+  have p14 : Nat.nth Nat.Prime 14 = 47 := Nat.nth_count (by decide : Nat.Prime 47)
+  have p15 : Nat.nth Nat.Prime 15 = 53 := Nat.nth_count (by decide : Nat.Prime 53)
   interval_cases i
-  · refine ⟨0, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 0 0 = 2 by dsimp only [V, C, P]; decide +kernel]
-    decide +kernel
-  · refine ⟨2, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 1 2 = 223 by dsimp only [V, C, P]; decide +kernel]
-    decide +kernel
+  · refine ⟨0, by rw [p0]; decide, ?_⟩
+    have eq : f (0+1) 0 = 2 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
+    decide
+  · refine ⟨2, by rw [p1]; decide, ?_⟩
+    have eq : f (1+1) 2 = 223 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
+    decide
   · exact (h3 rfl).elim
-  · refine ⟨1, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 3 1 = 2131517 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨1, by rw [p3]; decide, ?_⟩
+    have eq : f (3+1) 1 = 2131517 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2131517
-  · refine ⟨4, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 4 4 = 2434547411 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨4, by rw [p4]; decide, ?_⟩
+    have eq : f (4+1) 4 = 2434547411 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2434547411
-  · refine ⟨10, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 5 10 = 210310510710111013 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨10, by rw [p5]; decide, ?_⟩
+    have eq : f (5+1) 10 = 210310510710111013 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_210310510710111013
-  · refine ⟨38, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 6 38 = 2383385387381138133817 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨38, by rw [p6]; decide, ?_⟩
+    have eq : f (6+1) 38 = 2383385387381138133817 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2383385387381138133817
-  · refine ⟨65, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 7 65 = 26536556576511651365176519 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨65, by rw [p7]; decide, ?_⟩
+    have eq : f (7+1) 65 = 26536556576511651365176519 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_26536556576511651365176519
-  · refine ⟨0, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 8 0 = 2030507011013017019023 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨0, by rw [p8]; decide, ?_⟩
+    have eq : f (8+1) 0 = 2030507011013017019023 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2030507011013017019023
-  · exact (hx ⟨by decide, by dsimp only [P]; decide +kernel⟩).elim
-  · refine ⟨300, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 10 300 = 230033005300730011300133001730019300233002930031 by dsimp only [V, C, P]; decide +kernel]
+  · apply False.elim
+    apply hx
+    constructor
+    · decide
+    · simp only [sumFirstPrimes, Nat.reduceAdd, Finset.sum_range_succ, Finset.sum_range_zero, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+  · refine ⟨300, by rw [p10]; decide, ?_⟩
+    have eq : f (10+1) 300 = 230033005300730011300133001730019300233002930031 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_230033005300730011300133001730019300233002930031
-  · refine ⟨82, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 11 82 = 282382582782118213821782198223822982318237 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨82, by rw [p11]; decide, ?_⟩
+    have eq : f (11+1) 82 = 282382582782118213821782198223822982318237 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_282382582782118213821782198223822982318237
-  · refine ⟨51, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 12 51 = 2513515517511151135117511951235129513151375141 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨51, by rw [p12]; decide, ?_⟩
+    have eq : f (12+1) 51 = 2513515517511151135117511951235129513151375141 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2513515517511151135117511951235129513151375141
-  · refine ⟨197, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 13 197 = 219731975197719711197131971719719197231972919731197371974119743 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨197, by rw [p13]; decide, ?_⟩
+    have eq : f (13+1) 197 = 219731975197719711197131971719719197231972919731197371974119743 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_219731975197719711197131971719719197231972919731197371974119743
-  · refine ⟨3, by dsimp only [P]; decide +kernel, ?_⟩
-    rw [show V 14 3 = 2333537311313317319323329331337341343347 by dsimp only [V, C, P]; decide +kernel]
+  · refine ⟨3, by rw [p14]; decide, ?_⟩
+    have eq : f (14+1) 3 = 2333537311313317319323329331337341343347 := by
+      simp only [f, concat10, Nat.reduceAdd, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
+    rw [eq]
     exact pr_2333537311313317319323329331337341343347
-  · exact (hx ⟨by decide, by dsimp only [P]; decide +kernel⟩).elim
+  · apply False.elim
+    apply hx
+    constructor
+    · decide
+    · simp only [sumFirstPrimes, Nat.reduceAdd, Finset.sum_range_succ, Finset.sum_range_zero, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15] <;> decide +kernel
 
-/-- A finite local computation: there is a legal offset on a primitive width
-with no prime divisor at most the last appended prime. -/
 -- An actual local obstruction other than the one at 3: an entire infinite
 -- class of digit widths at the sixth row has the fixed divisor 13.
 theorem six_width_obstruction (k j : ℕ) (hw : digitLen k = 6*j+1) : 13 ∣ f 6 k := by
@@ -835,6 +869,8 @@ theorem six_width_obstruction (k j : ℕ) (hw : digitLen k = 6*j+1) : 13 ∣ f 6
       rw [show (2030507011013 : ZMod 13) = 0 by decide, show (101010100100 : ZMod 13) = 0 by decide]
       simp
 
+/-- A finite local computation: there is a legal offset on a primitive width
+with no prime divisor at most the last appended prime. -/
 def H1 : Prop :=
   let P : ℕ → ℕ := Nat.rec 2 fun _ p =>
     (insert (2*p) ((Finset.Ioc p (2*p)).filter Nat.Prime)).min' (Finset.insert_nonempty _ _)
